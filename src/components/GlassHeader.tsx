@@ -1,4 +1,4 @@
-import ThemeToggle from "./ui/theme-toggle";
+﻿import ThemeToggle from "./ui/theme-toggle";
 import { personalInfo } from "@/lib/data";
 import {
   ArrowUpRight01Icon,
@@ -7,24 +7,43 @@ import {
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NAV_ITEMS = [
   { label: "Projects", href: "/#work" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Education", href: "/#education" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export default function GlassHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && isMenuOpen) {
+        setIsMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [isMenuOpen]);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
     <header className="w-full border-b border-border bg-background/75 text-foreground backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 md:px-8">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 md:px-8">
         <a
           className="group flex min-h-11 items-center gap-2.5 font-display text-sm font-semibold tracking-wide"
           href="/"
@@ -33,11 +52,11 @@ export default function GlassHeader() {
             className="h-3 w-3 shrink-0 rounded-[4px] bg-gradient-to-br from-accent to-accent-2 transition-transform duration-300 group-hover:rotate-45"
             aria-hidden="true"
           />
-          <span className="font-mono">{personalInfo.name.toLowerCase().replace(" ", "-")}</span>
+          <span>{personalInfo.name}</span>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -54,7 +73,7 @@ export default function GlassHeader() {
             href={personalInfo.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-10 items-center gap-2 rounded-lg border border-border bg-panel/60 px-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
+            className="hidden min-h-10 items-center gap-2 rounded-lg border border-border bg-panel/60 px-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:inline-flex"
           >
             <HugeiconsIcon
               icon={DocumentAttachmentIcon}
@@ -69,10 +88,12 @@ export default function GlassHeader() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center text-foreground"
+            ref={menuButton}
+            className="inline-flex h-11 w-11 items-center justify-center text-foreground lg:hidden"
             onClick={toggleMenu}
             aria-label="Toggle menu"
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
             <HugeiconsIcon
               icon={isMenuOpen ? Cancel01Icon : Menu01Icon}
@@ -86,9 +107,10 @@ export default function GlassHeader() {
 
       {/* Mobile Navigation */}
       <div
+        id="mobile-navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`grid bg-panel transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
+        className={`grid bg-panel transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
           isMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >

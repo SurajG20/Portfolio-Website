@@ -16,12 +16,18 @@ export default function ThemeToggle() {
 
     document.documentElement.classList.toggle("dark");
     setTheme(newTheme);
+    try {
+      localStorage.setItem("theme", newTheme);
+    } catch {
+      // Theme switching still works when storage is unavailable.
+    }
   };
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
       className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <HugeiconsIcon

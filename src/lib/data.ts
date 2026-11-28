@@ -28,10 +28,20 @@ I care about the unglamorous parts that make AI work in production: reliable que
 
 export const workExperience = [
   {
-    company: "WisewayTec",
-    location: "Mohali, India",
+    company: "Security Impossible",
+    location: "Australia · Remote",
     position: "Full Stack Engineer",
-    period: "September 2024 – Present",
+    employmentType: "Full-time",
+    period: "October 2026 – Present",
+    achievements: [],
+    stack: [],
+  },
+  {
+    company: "WisewayTec",
+    location: "Mohali district, India · On-site",
+    position: "Full Stack Engineer",
+    employmentType: "Full-time",
+    period: "September 2024 – August 2026",
     achievements: [
       "Reduced backend request latency from 4s to under 100ms — a 97% reduction — by moving long-running processing to BullMQ worker queues backed by Redis.",
       "Architected and deployed a multi-tenant crypto payment gateway used by 3+ production clients, processing 100+ daily payments with stablecoin/token support, real-time price feeds, webhooks, and KYC workflows.",

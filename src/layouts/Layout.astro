@@ -25,6 +25,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") theme = saved;
+      } catch { /* Storage can be unavailable in private contexts. */ }
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    </script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -61,12 +69,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     />
     <meta
       name="theme-color"
-      content="#f6f7fb"
+      content="#f7f6f2"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#05070d"
+      content="#1b1b1c"
       media="(prefers-color-scheme: dark)"
     />
   </head>
@@ -77,29 +85,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
   </body>
 </html>
 
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-  const isDark = getThemePreference() === "dark";
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark");
 
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const currentIsDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", currentIsDark ? "dark" : "light");
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-  }
-</script>
 
 <style>
   html,
