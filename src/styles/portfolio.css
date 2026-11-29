@@ -56,7 +56,7 @@ a {
 }
 .eyebrow,
 .mono-label {
-  font: 500 12px/1.7 var(--font-sans);
+  font: 500 0.9375rem/1.7 var(--font-sans);
   color: var(--muted-foreground);
 }
 .eyebrow {
@@ -80,7 +80,7 @@ a {
   min-height: 46px;
   padding: 13px 18px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 600;
   transition:
     transform 0.2s,
@@ -99,7 +99,7 @@ a {
   box-shadow: inset 0 0 0 1px var(--border);
 }
 .text-link {
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--accent);
 }
@@ -124,7 +124,7 @@ a {
 }
 .section-heading > p {
   max-width: 300px;
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -151,7 +151,7 @@ a {
   max-width: 430px;
   margin-top: 16px;
   color: var(--muted-foreground);
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.8;
 }
 .hero-actions {
@@ -163,7 +163,7 @@ a {
 }
 .hero-contact {
   padding: 14px 8px;
-  font-size: 12px;
+  font-size: 0.9375rem;
 }
 .hero-contact:hover {
   color: var(--accent);
@@ -173,7 +173,7 @@ a {
   align-items: baseline;
   gap: 14px;
   margin-top: 28px;
-  font-size: 10px;
+  font-size: 0.8125rem;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -199,13 +199,13 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 15px 18px;
-  font: 9px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
   border-bottom: 1px solid var(--border);
 }
 .console-lights {
   letter-spacing: 2px;
-  font-size: 8px;
+  font-size: 0.75rem;
   opacity: 0.5;
 }
 .architecture-canvas {
@@ -238,7 +238,7 @@ a {
 .map-node text {
   fill: var(--muted-foreground);
   text-anchor: middle;
-  font: 10px var(--font-mono);
+  font: 11px var(--font-mono);
 }
 .map-node.active rect {
   fill: var(--accent-soft);
@@ -250,7 +250,7 @@ a {
 .diagram-caption {
   display: block;
   text-align: center;
-  font: 8px/1.7 var(--font-mono);
+  font: 0.75rem/1.7 var(--font-mono);
   color: var(--muted-foreground);
 }
 .layer-controls {
@@ -265,13 +265,13 @@ a {
   border-radius: 6px;
   cursor: pointer;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 0.75rem;
   transition: background 0.2s;
 }
 .layer-controls button span {
   display: block;
   margin-bottom: 5px;
-  font: 9px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   opacity: 0.65;
 }
 .layer-controls button:hover {
@@ -286,7 +286,7 @@ a {
   min-height: 195px;
 }
 .layer-detail .mono-label {
-  font-size: 9px;
+  font-size: 0.75rem;
   color: var(--accent);
 }
 .layer-detail h3 {
@@ -295,14 +295,14 @@ a {
   letter-spacing: -0.03em;
 }
 .layer-detail > p:not(.mono-label) {
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--muted-foreground);
   line-height: 1.8;
   margin-top: 8px;
 }
 .layer-detail a {
   display: inline-block;
-  font-size: 10px;
+  font-size: 0.8125rem;
   color: var(--accent);
   padding-block: 12px 0;
 }
@@ -315,12 +315,12 @@ a {
   flex-wrap: wrap;
   gap: 6px;
   padding: 12px 2px;
-  font: 9px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
 }
 .no-script-note {
   padding: 12px 24px;
-  font-size: 12px;
+  font-size: 0.9375rem;
 }
 .quick-proof {
   display: grid;
@@ -334,7 +334,7 @@ a {
   display: block;
   text-transform: none;
   letter-spacing: 0;
-  font: 10px/1.8 var(--font-sans);
+  font: 0.8125rem/1.8 var(--font-sans);
   margin-top: 6px;
 }
 .quick-proof strong {
@@ -346,7 +346,7 @@ a {
   color: var(--accent);
 }
 .quick-proof div p {
-  font-size: 11px;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   margin-top: 2px;
 }
@@ -354,7 +354,7 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 11px;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--muted-foreground);
 }
@@ -374,7 +374,7 @@ a {
   min-height: 48px;
   list-style: none;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 .disclosure > summary::-webkit-details-marker {
@@ -393,14 +393,14 @@ a {
 }
 .case-body {
   padding-bottom: 20px;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.9;
   color: var(--muted-foreground);
 }
 .case-body dt,
 .case-body h4 {
   color: var(--foreground);
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 600;
   margin-top: 14px;
 }
@@ -416,7 +416,7 @@ a {
   margin-top: 8px;
 }
 .technology-line {
-  font: 9px/1.9 var(--font-mono);
+  font: 0.75rem/1.9 var(--font-mono);
   color: var(--muted-foreground);
 }
 /* Selected work: each visual describes a different engineering problem. */
@@ -441,7 +441,7 @@ a {
   padding: 28px;
 }
 .work-copy .eyebrow {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 .work-copy h3 {
   margin-top: 12px;
@@ -450,19 +450,19 @@ a {
   font-weight: 500;
 }
 .work-headline {
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 500;
   margin-top: 6px;
 }
 .work-summary {
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted-foreground);
   margin-top: 12px;
 }
 .work-proof {
   margin-block: 18px;
-  font-size: 11px;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--accent);
 }
@@ -476,7 +476,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .work-links a {
@@ -500,7 +500,7 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  font: 8px/1.5 var(--font-mono);
+  font: 0.75rem/1.5 var(--font-mono);
   color: var(--muted-foreground);
 }
 .visual-chrome > span:last-child {
@@ -517,7 +517,7 @@ a {
 }
 .graph-preview svg text {
   fill: var(--muted-foreground);
-  font: 10px var(--font-mono);
+  font: 0.8125rem var(--font-mono);
 }
 .graph-lines {
   stroke: var(--accent);
@@ -551,7 +551,7 @@ a {
   padding: 14px;
   background: var(--panel);
   border-radius: 6px;
-  font: 9px/1.8 var(--font-mono);
+  font: 0.75rem/1.8 var(--font-mono);
 }
 .answer-strip .status-dot {
   margin: 0;
@@ -579,12 +579,12 @@ a {
   font-size: 26px;
 }
 .sync-endpoint strong {
-  font-size: 12px;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 .sync-endpoint small {
   margin-top: 4px;
-  font: 8px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
 }
 .queue-track {
@@ -618,7 +618,7 @@ a {
 }
 .queue-track small {
   display: block;
-  font: 8px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
 }
 .sync-footer {
@@ -628,7 +628,7 @@ a {
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 22px;
-  font: 8px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
 }
 .visual-sync,
@@ -653,7 +653,7 @@ a {
 }
 .ops-stats small,
 .ops-stats > span {
-  font: 8px var(--font-mono);
+  font: 0.75rem var(--font-mono);
   color: var(--muted-foreground);
 }
 .ops-stats > span {
@@ -679,14 +679,14 @@ a {
   justify-content: space-between;
   gap: 6px;
   color: var(--muted-foreground);
-  font: 8px var(--font-mono);
+  font: 0.75rem var(--font-mono);
 }
 .project-archive {
   margin-top: 28px;
 }
 .project-archive small {
   display: block;
-  font-size: 11px;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   font-weight: 400;
   margin-top: 6px;
@@ -701,7 +701,7 @@ a {
   font-size: 17px;
 }
 .archive-grid p {
-  font-size: 12px;
+  font-size: 0.9375rem;
   line-height: 1.8;
   color: var(--muted-foreground);
   margin-block: 10px;
@@ -722,7 +722,7 @@ a {
   position: relative;
   padding: 8px 32px 32px 24px;
   border-left: 1px solid var(--border);
-  font: 10px/1.8 var(--font-mono);
+  font: 0.8125rem/1.8 var(--font-mono);
   color: var(--muted-foreground);
 }
 .timeline-dot {
@@ -770,18 +770,18 @@ a {
   color: var(--accent);
 }
 .career-heading p {
-  font-size: 12px;
+  font-size: 0.9375rem;
   margin-top: 4px;
   color: var(--muted-foreground);
 }
 .career-heading > span {
   max-width: 160px;
   text-align: right;
-  font: 9px/1.8 var(--font-mono);
+  font: 0.75rem/1.8 var(--font-mono);
   color: var(--muted-foreground);
 }
 .career-summary {
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.8;
   margin-top: 16px;
   max-width: 600px;
@@ -801,7 +801,7 @@ a {
 .career-metrics span {
   display: block;
   margin-top: 3px;
-  font-size: 10px;
+  font-size: 0.8125rem;
   color: var(--muted-foreground);
 }
 .career-details {
@@ -837,7 +837,7 @@ a {
 }
 .bento p:not(.eyebrow) {
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.8;
   margin-top: 14px;
 }
@@ -917,17 +917,17 @@ a {
 }
 .toolkit-list > div {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 120px 1fr;
   gap: 18px;
   padding-block: 12px;
   border-top: 1px solid var(--border);
 }
 .toolkit-list dt {
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .toolkit-list dd {
-  font: 10px/1.8 var(--font-mono);
+  font: 0.8125rem/1.8 var(--font-mono);
   color: var(--muted-foreground);
 }
 .credentials {
@@ -940,10 +940,10 @@ a {
   padding-block: 16px;
 }
 .credentials h3 {
-  font-size: 14px;
+  font-size: 1rem;
 }
 .credentials p {
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted-foreground);
   margin-top: 5px;
@@ -965,7 +965,7 @@ a {
 }
 .contact p:not(.eyebrow) {
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.8;
   margin-top: 20px;
 }
@@ -979,7 +979,7 @@ a {
 .email-link {
   display: block;
   margin-top: 20px;
-  font: 11px/1.8 var(--font-mono);
+  font: 0.875rem/1.8 var(--font-mono);
   overflow-wrap: anywhere;
 }
 .social-links {
@@ -987,7 +987,7 @@ a {
   flex-wrap: wrap;
   gap: 24px;
   margin-top: 20px;
-  font-size: 11px;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 .social-links a {
@@ -1009,7 +1009,7 @@ a {
   color: var(--accent);
 }
 .site-footer p {
-  font-size: 10px;
+  font-size: 0.8125rem;
 }
 .site-footer p span {
   display: block;
@@ -1018,7 +1018,7 @@ a {
 }
 .site-footer > a {
   margin-left: auto;
-  font: 10px var(--font-mono);
+  font: 0.8125rem var(--font-mono);
   padding-block: 12px;
 }
 @keyframes route-signal {
@@ -1072,6 +1072,19 @@ a {
   }
 }
 @media (max-width: 767px) {
+  .layer-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .layer-controls button {
+    min-height: 60px;
+  }
+  .ops-footer {
+    flex-wrap: wrap;
+  }
+  .answer-strip {
+    overflow-wrap: anywhere;
+  }
+
   .shell {
     width: calc(100% - 40px);
   }
@@ -1232,7 +1245,7 @@ a {
     width: calc(100% - 32px);
   }
   .hero-actions .button {
-    font-size: 11px;
+    font-size: 0.875rem;
     padding-inline: 13px;
     gap: 12px;
   }
@@ -1244,7 +1257,7 @@ a {
     gap: 2px;
   }
   .layer-controls button {
-    font-size: 8px;
+    font-size: 0.75rem;
   }
   .layer-detail {
     padding-inline: 18px;
@@ -1254,7 +1267,7 @@ a {
     padding: 20px;
   }
   .visual-chrome {
-    font-size: 7px;
+    font-size: 0.75rem;
   }
   .archive-grid {
     grid-template-columns: 1fr;
@@ -1278,7 +1291,7 @@ a {
     justify-self: end;
   }
   .toolkit-list > div {
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 110px 1fr;
     gap: 10px;
   }
   .career-metrics {

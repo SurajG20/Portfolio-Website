@@ -1,4 +1,4 @@
-﻿import ThemeToggle from "./ui/theme-toggle";
+import ThemeToggle from "./ui/theme-toggle";
 import { personalInfo } from "@/lib/data";
 import {
   ArrowUpRight01Icon,
@@ -45,7 +45,7 @@ export default function GlassHeader() {
     <header className="w-full bg-background text-foreground">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 md:px-8">
         <a
-          className="group flex min-h-11 items-center gap-2.5 font-display text-sm font-semibold tracking-wide"
+          className="group flex min-h-11 items-center gap-2.5 font-display text-base font-semibold tracking-wide"
           href="/"
         >
           <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
@@ -55,7 +55,7 @@ export default function GlassHeader() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium"
+          className="hidden lg:flex items-center gap-6 text-base font-medium"
         >
           {NAV_ITEMS.map((item) => (
             <a
@@ -73,7 +73,7 @@ export default function GlassHeader() {
             href={personalInfo.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-10 items-center gap-2 rounded-lg border border-border bg-panel/60 px-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:inline-flex"
+            className="hidden min-h-10 items-center gap-2 rounded-lg border border-border bg-panel/60 px-3 text-base font-semibold text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:inline-flex"
           >
             <HugeiconsIcon
               icon={DocumentAttachmentIcon}
