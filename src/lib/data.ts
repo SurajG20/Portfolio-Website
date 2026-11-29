@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Suraj Goswami",
   email: "surajgoswami3000@gmail.com",
   phone: "+91 9691414058",
-  location: "Mohali, India",
+  location: "Bhopal, India",
   github: "https://github.com/SurajG20",
   linkedin: "https://linkedin.com/in/suraj-goswami01",
   resume: "/Suraj_Goswami_Resume.pdf",
