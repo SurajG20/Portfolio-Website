@@ -10,9 +10,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useRef, useState } from "react";
 
 const NAV_ITEMS = [
-  { label: "Projects", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Home", href: "/#home" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -42,21 +42,21 @@ export default function GlassHeader() {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className="w-full border-b border-border bg-background/75 text-foreground backdrop-blur-xl">
+    <header className="w-full bg-background text-foreground">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 md:px-8">
         <a
           className="group flex min-h-11 items-center gap-2.5 font-display text-sm font-semibold tracking-wide"
           href="/"
         >
-          <span
-            className="h-3 w-3 shrink-0 rounded-[4px] bg-gradient-to-br from-accent to-accent-2 transition-transform duration-300 group-hover:rotate-45"
-            aria-hidden="true"
-          />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           <span>{personalInfo.name}</span>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <nav
+          aria-label="Main navigation"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium"
+        >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -115,7 +115,10 @@ export default function GlassHeader() {
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-0 px-6 py-4 font-display text-2xl font-semibold">
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto flex max-w-6xl flex-col gap-0 px-6 py-4 font-display text-2xl font-semibold"
+          >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -134,7 +137,7 @@ export default function GlassHeader() {
               onClick={toggleMenu}
             >
               <span>Resume</span>
-              <span className="flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 font-sans text-xs font-bold tracking-normal text-white">
+              <span className="flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 font-sans text-xs font-bold tracking-normal text-background">
                 PDF
                 <HugeiconsIcon
                   icon={ArrowUpRight01Icon}

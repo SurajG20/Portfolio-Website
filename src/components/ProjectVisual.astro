@@ -1,0 +1,32 @@
+---
+interface Props { kind: "graph" | "sync" | "transport"; }
+const { kind } = Astro.props;
+---
+<div class:list={["project-visual", `visual-${kind}`]} aria-hidden="true">
+  <div class="visual-chrome"><span>{kind === "graph" ? "graphmind / retrieval workspace" : kind === "sync" ? "cross-tool / sync pipeline" : "shipstream / operations"}</span><span>Architecture sketch</span></div>
+  {kind === "graph" ? (
+    <div class="graph-preview">
+      <svg viewBox="0 0 500 230" fill="none">
+        <path class="graph-lines" d="M250 110L85 55M250 110L95 175M250 110L395 45M250 110L415 165M85 55L30 110M95 175L30 110M395 45L470 95M415 165L470 95M95 175L240 210M250 110L240 210" />
+        <g class="graph-satellites"><circle cx="85" cy="55" r="7" /><circle cx="95" cy="175" r="9" /><circle cx="395" cy="45" r="8" /><circle cx="415" cy="165" r="7" /><circle cx="30" cy="110" r="4" /><circle cx="470" cy="95" r="5" /><circle cx="240" cy="210" r="5" /></g>
+        <circle class="graph-orbit" cx="250" cy="110" r="43" /><circle class="graph-core" cx="250" cy="110" r="26" />
+        <text x="250" y="115" text-anchor="middle" class="graph-core-label">G</text>
+        <text x="60" y="35">symbols</text><text x="350" y="25">vectors</text><text x="50" y="203">keywords</text><text x="370" y="195">neighbors</text>
+      </svg>
+      <div class="answer-strip"><span class="status-dot" /><span>Repository → hybrid retrieval → cited answer</span><span>↗</span></div>
+    </div>
+  ) : kind === "sync" ? (
+    <div class="sync-preview">
+      <div class="sync-endpoint"><span class="preview-icon">⌂</span><strong>Local app</strong><small>Write + outbox</small></div>
+      <div class="queue-track"><span>→</span><div><i /><i /><i /></div><small>durable queue</small><span>←</span></div>
+      <div class="sync-endpoint"><span class="preview-icon">⌘</span><strong>GitHub Issues</strong><small>Webhook + inbox</small></div>
+      <div class="sync-footer"><span>Retry</span><span>Reconcile</span><span>Resolve conflicts</span></div>
+    </div>
+  ) : (
+    <div class="transport-preview">
+      <div class="ops-stats"><div><strong>6,000</strong><small>seeded shipments</small></div><div><strong>46</strong><small>US lanes</small></div><span>Demo dataset</span></div>
+      <svg viewBox="0 0 460 120" fill="none"><path class="route-backdrop" d="M40 70L85 35L170 45L210 15L280 30L330 20L420 55L395 105L310 85L245 100L180 80L95 100Z" /><path class="route-line" d="M85 70Q190 5 365 65M85 70Q200 125 290 95M210 45L365 65" /><g class="route-stops"><circle cx="85" cy="70" r="6" /><circle cx="210" cy="45" r="5" /><circle cx="290" cy="95" r="5" /><circle cx="365" cy="65" r="6" /></g></svg>
+      <div class="ops-footer"><span>GraphQL API</span><span>→</span><span>Timeline & tracking</span><span>→</span><span>Ops console</span></div>
+    </div>
+  )}
+</div>

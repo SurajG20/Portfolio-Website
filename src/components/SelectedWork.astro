@@ -1,0 +1,51 @@
+---
+import { featuredWork, moreWork } from "@/lib/data";
+import { projectStories } from "@/lib/showcase";
+import ProjectVisual from "./ProjectVisual.astro";
+const projects = projectStories.map(story => {
+  const project = featuredWork.find(item => item.title === story.title);
+  if (!project) throw new Error(`Missing project record: ${story.title}`);
+  return { ...project, ...story };
+});
+const additional = [...featuredWork, ...moreWork].filter(project => ["Pyrock AI", "Custodia", "CareerPath AI", "Inventory Order System", "System Design Notes"].includes(project.title));
+---
+<section id="work" class="section shell" aria-labelledby="work-title">
+  <div class="section-heading" data-reveal>
+    <div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">Less talk.<br class="mobile-break" /> More <em>working software.</em></h2></div>
+    <p>Three different problems.<br />The same care for what happens underneath.</p>
+  </div>
+  <div class="work-grid">
+    {projects.map((project, index) => (
+      <article id={`project-${project.kind}`} class:list={["work-card", { "work-featured": index === 0 }]} data-reveal>
+        <ProjectVisual kind={project.kind} />
+        <div class="work-copy">
+          <p class="eyebrow">{project.label}</p>
+          <h3>{project.title}</h3>
+          <p class="work-headline">{project.headline}</p>
+          <p class="work-summary">{project.built}</p>
+          <p class="work-proof"><span aria-hidden="true">↳</span> {project.proof}</p>
+          <p class="technology-line"><span class="sr-only">Technologies: </span>{project.stack.slice(0, 4).join(" / ")}</p>
+          <details class="disclosure">
+            <summary>Read the case study <span class="disclosure-sign" aria-hidden="true">+</span></summary>
+            <div class="case-body">
+              <dl><dt>The problem</dt><dd>{project.problem}</dd><dt>What I built</dt><dd>{project.built}</dd><dt>The outcome</dt><dd>{project.outcome}</dd></dl>
+              <h4>Engineering decisions</h4>
+              <ul>{project.description.map(detail => <li>{detail}</li>)}</ul>
+              <p class="technology-line">{project.stack.join(" · ")}</p>
+            </div>
+          </details>
+          <div class="work-links">
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}>GitHub <span aria-hidden="true">↗</span></a>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <details class="disclosure project-archive">
+    <summary><span>More from the workbench <small>AI assistants, escrow, inventory & engineering notes</small></span><span class="disclosure-sign" aria-hidden="true">+</span></summary>
+    <div class="archive-grid">
+      {additional.map(project => <article><h3>{project.title}</h3><p>{project.summary}</p><div class="work-links"><a href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}>GitHub ↗</a>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo`}>Live demo ↗</a>}</div></article>)}
+    </div>
+  </details>
+</section>

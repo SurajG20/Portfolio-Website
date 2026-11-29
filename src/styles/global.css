@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f6f2;
-  --foreground: #292826;
-  --muted-foreground: #6c6860;
-  --border: #e2ded5;
-  --ring: #806127;
-  --accent: #806127;
-  --accent-2: #977338;
-  --accent-soft: rgb(128 97 39 / 0.07);
-  --panel: #fffefa;
-  --panel-border: #e2ded5;
-  --hero-background: #f7f6f2;
-  --hero-foreground: #292826;
+  --background: #fafbfc;
+  --foreground: #171b24;
+  --muted-foreground: #596273;
+  --border: #e2e6ed;
+  --ring: #315dc9;
+  --accent: #315dc9;
+  --accent-2: #426bd4;
+  --accent-soft: rgb(49 93 201 / 0.06);
+  --panel: #ffffff;
+  --panel-border: #e2e6ed;
+  --hero-background: #fafbfc;
+  --hero-foreground: #171b24;
   color-scheme: light;
 }
 
 .dark {
-  --background: #1b1b1c;
-  --foreground: #eeeae2;
-  --muted-foreground: #b3ada2;
-  --border: #3c3933;
-  --ring: #c9ae77;
-  --accent: #c9ae77;
-  --accent-2: #dbc391;
-  --accent-soft: rgb(201 174 119 / 0.08);
-  --panel: #242424;
-  --panel-border: #3c3933;
-  --hero-background: #1b1b1c;
-  --hero-foreground: #eeeae2;
+  --background: #101319;
+  --foreground: #edf0f7;
+  --muted-foreground: #a6afbf;
+  --border: #2b3341;
+  --ring: #93b4ff;
+  --accent: #93b4ff;
+  --accent-2: #b0c8ff;
+  --accent-soft: rgb(147 180 255 / 0.08);
+  --panel: #181d26;
+  --panel-border: #2b3341;
+  --hero-background: #101319;
+  --hero-foreground: #edf0f7;
   color-scheme: dark;
 }
 
@@ -46,7 +46,7 @@
   --color-hero-background: var(--hero-background);
   --color-hero-foreground: var(--hero-foreground);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -80,7 +80,7 @@
 
 /* Display voice: Space Grotesk, tight modern grotesque. */
 @utility font-display {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -125,7 +125,7 @@
 .prose h2,
 .prose h3 {
   margin-top: 2.75rem;
-  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-family: "Inter", ui-sans-serif, sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
