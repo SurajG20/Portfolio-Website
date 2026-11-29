@@ -453,6 +453,12 @@ h2 {
   font-size: 12px;
   color: var(--muted-foreground);
 }
+.career-description {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted-foreground);
+}
 .achievements {
   list-style: disc;
   padding-left: 16px;

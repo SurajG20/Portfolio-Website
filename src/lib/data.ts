@@ -33,7 +33,13 @@ export const workExperience = [
     position: "Full Stack Engineer",
     employmentType: "Full-time",
     period: "October 2026 – Present",
-    achievements: [],
+    website: "https://www.securityimpossible.com/",
+    companyDescription:
+      "Security Impossible builds browser-based cybersecurity training for universities, TAFEs, and training providers. Its Cyber Range provides isolated student labs, cohort deployment, instructor dashboards, and CTF exercises; its Training SOC supports hands-on detection and incident-response learning.",
+    achievements: [
+      "Develop Capture the Flag (CTF) features across the frontend and backend for hands-on cybersecurity training.",
+      "Build full stack functionality for browser-based cybersecurity labs, helping learners practise with real tools in isolated environments.",
+    ],
     stack: [],
   },
   {
